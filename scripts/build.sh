@@ -1,6 +1,8 @@
 #!/bin/zsh
 # 构建「直板也要玻璃」未签名/ad-hoc IPA
 set -euo pipefail
+# 全新 checkout 时 build/obj、build/swiftobj 为空，避免 zsh 的 nomatch 让 *.o 通配直接报错。
+setopt null_glob
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 # 允许 CI/外部注入已选好的 Xcode（如 setup-xcode）；本地缺省仍指向 /Applications/Xcode.app。
